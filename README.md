@@ -32,5 +32,6 @@ To resolve image loading errors, you must structure your project as follows:
 - `public/images/digital_product_masterclass_checklist.png`
 - `public/images/digital_product_masterclass_resources.png`
 - `public/images/digital_product_masterclass_mindmap.png`
+- `public/images/lesego.jpg` (The profile picture)
 
 The app is updated to look for images at `/images/...`, which maps to `public/images/...` automatically.

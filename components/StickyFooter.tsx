@@ -25,7 +25,7 @@ const StickyFooter: React.FC = () => {
   return (
     <div className="fixed bottom-0 left-0 w-full bg-white border-t-4 border-brand-orange shadow-[0_-4px_20px_rgba(0,0,0,0.15)] z-50 animate-in slide-in-from-bottom duration-500">
       <SectionWrapper maxWidth="max-w-6xl">
-        <div className="flex flex-col md:flex-row items-center justify-between py-3 md:py-4 gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between py-2 md:py-3 gap-2 md:gap-4">
           <div className="hidden md:flex flex-col">
             <span className="font-heading font-black text-brand-dark text-xl uppercase tracking-wide">Limited Time Offer - Only $13!</span>
             <div className="flex items-center gap-2 text-sm text-gray-600 font-bold">
@@ -41,7 +41,8 @@ const StickyFooter: React.FC = () => {
              {/* Override CTAButton padding for compact fit */}
              <div className="scale-90 origin-right">
                 <CTAButton 
-                    text="GET INSTANT ACCESS" 
+                    text="Get Instant Access" 
+                    footerText="Secure checkout • Immediate access"
                     className="!py-0" 
                     href="https://llewellyn12.gumroad.com/l/yztbna"
                 />

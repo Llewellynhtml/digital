@@ -1,14 +1,9 @@
 import React from 'react';
 import SectionWrapper from './SectionWrapper';
 import CTAButton from './CTAButton';
-import { Check, Plus } from 'lucide-react';
+import { Check, ShieldCheck, Download, Mail, ArrowDown } from 'lucide-react';
 
 const Pricing: React.FC = () => {
-  // Value Breakdown
-  // Bonus Total: $191 (47 + 67 + 77)
-  // Main Product Value: $106
-  // Total Value: $297
-  
   return (
     <div className="bg-brand-dark py-16 md:py-24 relative overflow-hidden">
       {/* Background decoration */}
@@ -20,19 +15,20 @@ const Pricing: React.FC = () => {
       <SectionWrapper maxWidth="max-w-4xl">
         <div className="text-center mb-12 relative z-10">
             <h2 className="font-heading text-3xl md:text-5xl font-black text-white mb-4">
-                Let's Recap Everything You're Getting Today
+                Everything You Need To Build<br/>Your 6-Figure Empire
             </h2>
-            <p className="text-xl text-gray-300 font-sans">
-                Join hundreds of successful students and start your journey now.
+            <p className="text-xl text-gray-300 font-sans max-w-2xl mx-auto">
+                Stop overthinking. Start building. The complete system + all bonuses are ready for instant download below.
             </p>
         </div>
 
         {/* The Stack Card */}
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white/10 relative z-10 transform hover:scale-[1.01] transition-transform duration-500">
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white/10 relative z-10 transform hover:scale-[1.005] transition-transform duration-500">
             
             {/* Header */}
-            <div className="bg-gray-100 p-6 border-b border-gray-200 text-center">
-                <span className="text-gray-500 font-bold tracking-widest uppercase text-sm">Official Offer Breakdown</span>
+            <div className="bg-gray-100 p-4 border-b border-gray-200 text-center flex items-center justify-center gap-2">
+                 <ShieldCheck className="w-4 h-4 text-gray-500" />
+                <span className="text-gray-500 font-bold tracking-widest uppercase text-xs">Secure Order Summary</span>
             </div>
 
             <div className="p-6 md:p-10 space-y-4">
@@ -102,25 +98,28 @@ const Pricing: React.FC = () => {
                     <span className="font-heading font-black text-2xl md:text-3xl text-brand-dark">$297.00</span>
                 </div>
 
-                {/* Pricing Reveal */}
-                <div className="bg-gray-50 rounded-2xl p-6 md:p-8 text-center border border-gray-200 mt-6">
-                    <p className="font-sans text-lg text-gray-500 mb-2 font-bold">Regular Price: <span className="line-through">$47.00</span></p>
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-6">
-                        <span className="font-heading font-black text-6xl md:text-8xl text-green-600 drop-shadow-sm tracking-tighter">
-                            $13
-                        </span>
-                        <div className="text-left">
-                            <span className="block bg-brand-yellow text-brand-dark text-xs font-bold px-2 py-1 rounded mb-1 uppercase tracking-wide">Today Only</span>
-                            <span className="block font-bold text-gray-800 text-lg leading-tight">One-Time Payment</span>
-                            <span className="block text-gray-500 text-sm">Instant Access</span>
+                {/* Pricing Reveal Section */}
+                <div className="bg-gray-50 rounded-2xl p-6 md:p-8 text-center border border-gray-200 mt-6 relative overflow-hidden">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-brand-yellow text-brand-dark text-xs font-bold px-4 py-1 rounded-b-lg uppercase tracking-wide shadow-sm border border-yellow-400 border-t-0">
+                        Today Only: Save 95%
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center mb-8 mt-4">
+                        <p className="text-gray-500 font-medium text-lg mb-1">Regular Price: <span className="line-through text-red-400 decoration-red-400">$47.00</span></p>
+                        <div className="flex items-baseline gap-2">
+                           <span className="font-heading font-black text-7xl md:text-8xl text-brand-green tracking-tighter drop-shadow-sm">$13</span>
+                           <span className="text-gray-500 font-bold">/ one-time</span>
                         </div>
+                        <p className="text-gray-400 text-sm mt-2">No hidden fees. Lifetime updates included.</p>
                     </div>
                     
-                    <CTAButton href="https://llewellyn12.gumroad.com/l/yztbna" className="mb-2" />
+                    <CTAButton 
+                        href="https://llewellyn12.gumroad.com/l/yztbna" 
+                        text="Get Instant Access"
+                        footerText="Secure checkout • Immediate access after payment"
+                        className="mb-2 w-full" 
+                    />
                     
-                    <p className="text-xs text-gray-400 mt-4">
-                        * VAT may apply based on your location. Secured by Gumroad.
-                    </p>
                 </div>
 
             </div>

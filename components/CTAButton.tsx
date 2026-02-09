@@ -1,78 +1,84 @@
 import React from 'react';
-import { ShoppingCart, CreditCard } from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
 
 interface CTAButtonProps {
   text?: string;
+  subtext?: string;
+  footerText?: string;
   onClick?: () => void;
   className?: string;
   href?: string;
+  showPaymentIcons?: boolean;
 }
 
 const CTAButton: React.FC<CTAButtonProps> = ({ 
-  text = "CLICK HERE TO GET INSTANT ACCESS", 
+  text = "Get Instant Access", 
+  subtext,
+  footerText,
   onClick,
   className = "",
-  href
+  href,
+  showPaymentIcons = true
 }) => {
   const buttonClasses = `
     group relative 
-    bg-green-600 hover:bg-green-700
+    bg-gradient-to-b from-green-500 to-green-700 hover:from-green-400 hover:to-green-600
     text-white 
     font-heading font-black 
-    text-lg md:text-3xl 
-    py-5 px-4 md:py-6 md:px-16 
+    py-4 px-6 md:py-5 md:px-10 
     rounded-xl 
-    shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
-    hover:shadow-[0_6px_24px_rgba(21,128,61,0.6)]
-    hover:-translate-y-1 
-    hover:scale-105
-    transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]
-    flex items-center gap-2 md:gap-4 
+    shadow-[0_4px_0_rgb(21,128,61)] hover:shadow-[0_2px_0_rgb(21,128,61)] hover:translate-y-[2px]
+    active:shadow-none active:translate-y-[4px]
+    transition-all duration-150
+    flex items-center gap-3 md:gap-5
     w-full md:w-auto 
-    text-center justify-center
+    justify-center
     overflow-hidden
     cursor-pointer
+    border-t border-white/20
   `;
 
   const content = (
     <>
         {/* Shine element */}
-        <div className="absolute inset-0 -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-12 z-0"></div>
+        <div className="absolute inset-0 -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 z-0"></div>
         
-        {/* Icon with rotation animation */}
-        <ShoppingCart className="w-5 h-5 md:w-10 md:h-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 relative z-10 flex-shrink-0" />
+        <div className="relative z-10 bg-white/10 p-2 rounded-full border border-white/10 group-hover:bg-white/20 transition-colors">
+            <ArrowRight className="w-6 h-6 md:w-8 md:h-8" />
+        </div>
         
-        <span className="tracking-wider relative z-10 drop-shadow-md leading-tight">{text}</span>
+        <div className="flex flex-col items-start relative z-10">
+            <span className="text-lg md:text-2xl leading-none tracking-tight drop-shadow-sm uppercase text-left">{text}</span>
+            {subtext && (
+                <span className="text-[10px] md:text-xs font-sans font-bold text-green-100 mt-1 tracking-wider uppercase flex items-center gap-1">
+                   <Lock className="w-3 h-3" /> {subtext}
+                </span>
+            )}
+        </div>
     </>
   );
 
   return (
-    <div className={`flex flex-col items-center justify-center py-6 ${className}`}>
+    <div className={`flex flex-col items-center justify-center ${className}`}>
       {href ? (
         <a href={href} className={buttonClasses} onClick={onClick}>
           {content}
         </a>
       ) : (
-        <button 
-          onClick={onClick}
-          className={buttonClasses}
-        >
+        <button onClick={onClick} className={buttonClasses}>
           {content}
         </button>
       )}
-      
-      <div className="mt-4 flex gap-2 justify-center opacity-80 grayscale hover:grayscale-0 transition-all scale-90 md:scale-100">
-        <div className="flex gap-2 text-gray-500 text-sm font-bold items-center flex-wrap justify-center">
-            <CreditCard className="w-6 h-6" />
-            <span>VISA</span>
-            <span className="mx-1">|</span>
-            <span>MasterCard</span>
-            <span className="mx-1">|</span>
-            <span>PayPal</span>
-            <span className="mx-1">|</span>
-            <span>Amex</span>
-        </div>
-      </div>
+
+      {footerText && (
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-xs md:text-sm font-medium text-gray-500 opacity-90 text-center leading-tight">
+             {/* Show Lock icon if text relates to security */}
+             {(footerText.toLowerCase().includes('secure') || footerText.toLowerCase().includes('checkout')) && (
+                 <Lock className="w-3 h-3 md:w-4 md:h-4 text-gray-400 flex-shrink-0" />
+             )}
+             <span>{footerText}</span>
+          </div>
+      )}
     </div>
   );
 };

@@ -67,14 +67,15 @@ const ExitPopup: React.FC = () => {
 
             <div className="space-y-3">
                 <CTAButton 
-                    text="YES! CLAIM MY DISCOUNT" 
+                    text="Get Instant Access" 
+                    footerText="Secure checkout • Immediate access after payment"
                     className="!py-0"
                     onClick={() => setIsOpen(false)}
                     href="https://llewellyn12.gumroad.com/l/yztbna"
                 />
                 <button 
                     onClick={() => setIsOpen(false)}
-                    className="text-gray-400 text-sm hover:text-gray-600 underline decoration-dotted"
+                    className="text-gray-400 text-sm hover:text-gray-600 underline decoration-dotted mt-2"
                 >
                     No thanks, I don't want to make money online
                 </button>
